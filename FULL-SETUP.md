@@ -23,7 +23,7 @@
 |-----------|----------|-------------|-----------|
 | ✅ Apps Script Backend | **Yes** | The core app — already done in Quick Start | Done ✅ |
 | 🌐 Firebase Hosting | No | Nicer URL (`your-app.web.app`) instead of long `script.google.com/...` URL | ~10 min |
-| 📱 Mobile App (APK) | No | Native Android app with push-to-home-screen feel | ~5 min |
+| 📱 Mobile App (APK) | No (**Recommended on Mobile**) | Full Android wrapper (auto-PIN prompt, Privacy Curtain, QR setup, native file/viewer integration) | ~5 min |
 | 🔄 CI/CD | No | Auto-deploy when you update code (requires GitHub fork) | ~20 min |
 | 🤖 Gemini AI | No | Natural language input, AI portfolio insights | ~2 min |
 
@@ -71,7 +71,7 @@ It hosts a simple HTML wrapper page that loads your Apps Script web app in an if
 3. Copy `.firebaserc.example` to **`.firebaserc`** and replace `YOUR_FIREBASE_PROJECT_ID` / `YOUR_FIREBASE_PROD_SITE_ID` with your Firebase project ID (or let `firebase init hosting` create `.firebaserc`).
 
 > [!TIP]
-> Using the official `net-worth-manager-web-portal.zip` bundle automatically includes PWA support (`manifest.json` + service worker), security headers (`firebase.json`), and the `__NWM_IDENTITY__` verification marker used by the Android APK.
+> Using the official `net-worth-manager-web-portal.zip` bundle automatically includes the `__NWM_IDENTITY__` verification marker used by the Android APK, security headers (`firebase.json`), and fallback PWA support (`manifest.json` + service worker) for iOS or desktop browsers.
 
 #### 4. Deploy to Firebase
 ```bash
@@ -86,29 +86,21 @@ Your app is now available at `https://your-project-id.web.app` 🎉
 
 ## Mobile App
 
-### Option A: PWA (Recommended — Easiest)
+### Option A: Android APK (Recommended)
 
-1. Open your app URL (Firebase or Apps Script) in **Chrome on Android**
-2. Tap the **three-dot menu** (⋮)
-3. Tap **"Add to Home Screen"** or **"Install App"**
-4. Done! You now have an app icon on your home screen.
-
-> This works on iOS Safari too: tap the **Share** button → **"Add to Home Screen"**.
-
-### Option B: Android APK (Native App Experience)
+The **Universal Android APK** runs Net Worth Manager inside a dedicated **Mobile App Shell** with full security lifecycle integration, QR onboarding, and native Android file handling.
 
 1. Download `NetWorthManager-vX.Y.Z.apk` from the [latest release](https://github.com/nozelrosario/net-worth-manager-releases/releases/latest)
-2. Transfer to your Android device (or download directly on phone)
+2. Transfer to your Android device (or download directly on your phone)
 3. Open the APK to install
-   - If prompted, enable **"Install from unknown sources"** for your browser/file manager
+   - If prompted, enable **"Install from unknown sources"** for your browser or file manager
 4. Open the app
-5. **First launch setup**: Enter your app URL when prompted
-   - Your Apps Script URL: `https://script.google.com/macros/s/.../exec`
-   - Or your Firebase URL: `https://your-app.web.app`
-6. Optionally scan the QR code displayed in your web app's Settings page
+5. **First launch setup**: Pair your personal instance in seconds:
+   - Scan the QR code from your web app under **Settings → Mobile App & Diagnostics → Connect Mobile App**, **or**
+   - Paste your URL manually (`https://your-app.web.app` for Firebase Hosting, or `https://script.google.com/macros/s/.../exec` for Apps Script)
 
 > [!NOTE]
-> The APK is a **universal build** — it works for everyone. Your personal URL is configured at runtime on first launch, not built into the APK.
+> The APK is a **universal build** — it works for everyone. Your personal URL is configured at runtime on first launch, not compiled into the APK.
 
 #### Verifying APK Integrity
 ```bash
@@ -116,6 +108,33 @@ Your app is now available at `https://your-project-id.web.app` 🎉
 sha256sum NetWorthManager-vX.Y.Z.apk
 # Compare output with the matching line in checksums.sha256
 ```
+
+### Option B: PWA / Browser App (Lightweight Fallback)
+
+Use **PWA ("Add to Home Screen")** only as a fallback when Android APK installation isn't an option — such as on **iOS (Safari)**, desktop browsers, or managed devices that restrict APK sideloading.
+
+1. Open your **Firebase Hosting URL** (`https://your-app.web.app`) in **Chrome on Android** or **Safari on iOS**
+   - *Note*: True PWA install (`manifest.json` + service worker) requires Firebase Hosting. Using "Add to Home Screen" on a raw `script.google.com` URL creates a plain browser shortcut instead.
+2. In Android Chrome: tap **⋮** → **"Install App"** / **"Add to Home Screen"**. In iOS Safari: tap **Share** → **"Add to Home Screen"**.
+
+> [!WARNING]
+> **PWA Limitations**: PWA mode runs as a standard **Web Browser Session** inside the browser sandbox rather than the **Mobile App Shell**. Several security and Android integration features are unavailable or reduced in PWA mode (see comparison below).
+
+### APK vs PWA Feature Comparison
+
+| Capability | Android APK (Recommended) | PWA / Browser Fallback |
+|---|---|---|
+| **Runtime Environment** | Dedicated `Mobile App Shell` container (`AsyncStorage` URL persistence) | `Web Browser Session` sandbox (subject to browser tab/storage policies) |
+| **OTP Session Persistence** | Persistent app-shell session until sign-out (90-day backend token) | Ephemeral tab storage by default (must manually enable **Keep Me Signed In**; standalone iOS PWAs may still evict web storage) |
+| **PIN Lock Onboarding** | Automatically prompts to set a 4-digit SHA-256 PIN after fresh OTP login | No automatic PIN prompt (must be enabled manually in Security settings) |
+| **Auto-Lock Behavior** | Native app-lifecycle **Auto-Lock Grace Period** (`Immediate`, `1 min`, `5 min`, `15 min`) | Browser **Inactivity Lockout** idle timer (`5 min`, `15 min`, `30 min`) + tab visibility events |
+| **Background Privacy Curtain** | **Always masks** financial data when switching apps or backgrounding — even without a PIN | Only masks on backgrounding if PIN Lock is manually enabled (or when browser idle timeout triggers) |
+| **Family Safe Upload & Native Viewer** | Direct integration with Android's native file chooser & camera capture; **Open in Native Viewer** cleanly opens Drive files in Android's native viewer/browser | Runs inside nested cross-origin iframes (when on Firebase); mobile browsers / standalone iOS PWAs can restrict camera/multi-file pickers and `target="_blank"` viewer popups |
+| **QR Pairing & Anti-Phishing** | Camera QR pairing (`nwm://`), 3-layer domain allowlist, `__NWM_IDENTITY__` verification, and strict navigation guard | Manual URL typing/bookmarking only; relies on browser address bar |
+| **Hardware Back Navigation & Offline UI** | Android Back button navigates modals and history; dedicated offline retry & URL reset screen | Standard browser/PWA navigation only |
+
+> [!NOTE]
+> Neither the Android APK nor PWA reads device SMS messages in the background or registers as an Android system Share-Sheet target — SMS import works through Google Drive XML upload/scanning inside the app.
 
 ---
 

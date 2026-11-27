@@ -128,9 +128,9 @@ If you share the app with family members:
 
 | Feature | Description |
 |---------|-------------|
-| **PIN Lock** | Optional 4-digit PIN with SHA-256 hashing |
-| **Privacy Curtain** | Auto-masks the screen when app goes to background |
-| **Inactivity Timeout** | Configurable auto-lock after period of inactivity |
+| **PIN Lock** | 4-digit PIN with SHA-256 hashing (auto-prompted after OTP login in the Android APK; manual opt-in in browser/PWA) |
+| **Privacy Curtain** | Always auto-masks the screen on app switch/background in the Android APK; only active with PIN/idle timeout in browser/PWA |
+| **Auto-Lock / Inactivity Timeout** | App-lifecycle grace periods (`Immediate` / `1m` / `5m` / `15m`) in the Android APK; browser idle lockout (`5m` / `15m` / `30m`) in web/PWA |
 | **Privacy Mode** | One-tap toggle to mask all financial figures with `₹ ••••••` |
 
 ---

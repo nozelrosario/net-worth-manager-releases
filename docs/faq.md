@@ -65,4 +65,4 @@ No. The app is built on Google's ecosystem (Apps Script, Sheets, Drive). This is
 ---
 
 ### Is the mobile app available for iOS?
-Currently, only an Android APK is provided. On iOS, you can use the **PWA** option: open your app URL in Safari → tap Share → "Add to Home Screen". This provides an app-like experience without needing an APK.
+Currently, only the **Universal Android APK** (our recommended mobile option) is provided. On iOS or devices where APK installation isn't possible, you can use **PWA ("Add to Home Screen")** in Safari as a **lightweight fallback** (best with Firebase Hosting). Note that PWA runs in the browser sandbox and lacks Mobile App Shell features such as automatic PIN onboarding, an always-on background Privacy Curtain, persistent native session/URL storage, QR code pairing, and native Android file chooser/viewer handling — see [APK vs PWA Comparison](../FULL-SETUP.md#apk-vs-pwa-feature-comparison).

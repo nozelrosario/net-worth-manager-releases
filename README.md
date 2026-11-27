@@ -66,7 +66,7 @@ Net Worth Manager is a **completely free, self-hosted personal finance applicati
 - **🤖 AI Assistant** — Natural language transaction entry and portfolio insights via Google Gemini (free tier)
 - **🌙 Dark Mode** — Full dark/light theme support
 - **🔐 Privacy Mode** — One-tap to mask all financial figures
-- **📱 Mobile App** — Android APK available, or install as PWA from browser
+- **📱 Mobile App** — Universal Android APK (recommended for full mobile security & native file handling), with lightweight PWA fallback for iOS/browsers
 
 ### 💡 Why It's Free
 
@@ -135,14 +135,14 @@ Click the deployment URL and sign in with your Google email OTP. Run **Settings 
 
 ## 📱 Mobile App Setup
 
-The Android APK is a **universal app** — one download works for everyone.
+The **Universal Android APK** is the **recommended** way to use Net Worth Manager on mobile — one download works for everyone and unlocks full **Mobile App Shell** protections (automatic PIN setup prompt, always-on app-switcher Privacy Curtain, persistent session, QR onboarding, 3-layer URL verification, and native Android file upload/viewer integration).
 
 1. Download `NetWorthManager-vX.Y.Z.apk` from the [latest release](https://github.com/nozelrosario/net-worth-manager-releases/releases/latest)
 2. Install on your Android device (enable "Install from unknown sources" if prompted)
-3. On first launch, enter your Apps Script or Firebase URL
+3. On first launch, enter your Apps Script or Firebase URL — or scan the QR code under **Settings → Mobile App & Diagnostics → Connect Mobile App**
 4. Done! The app remembers your URL for future launches.
 
-> 💡 **Don't want to install an APK?** Open your deployment URL in Chrome and tap **"Add to Home Screen"** for a PWA experience — no install needed!
+> ⚠️ **On iOS or can't install APKs?** You can open your Firebase Hosting URL in Safari/Chrome and tap **"Add to Home Screen"** as a **lightweight fallback (PWA)**. Because PWA runs inside the browser sandbox, it lacks automatic PIN onboarding, always-on background Privacy Curtain, QR pairing, persistent app-shell session handling, and native Android file/viewer integration. See the full [APK vs PWA comparison in FULL-SETUP.md](FULL-SETUP.md#apk-vs-pwa-feature-comparison).
 
 ---
 

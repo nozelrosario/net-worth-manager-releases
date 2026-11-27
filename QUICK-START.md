@@ -166,8 +166,8 @@ For AI-powered features (natural language transaction entry, CAS PDF parsing, po
 
 ### Optional: Add More Components
 See [FULL-SETUP.md](FULL-SETUP.md) for:
-- 🌐 **Firebase Hosting** — Get a nicer URL (e.g., `your-app.web.app`) and installable PWA
-- 📱 **Mobile App** — Install the Universal Android APK and pair with QR code
+- 🌐 **Firebase Hosting** — Get a nicer URL (e.g., `your-app.web.app`) and lightweight fallback PWA support
+- 📱 **Mobile App (Recommended on Mobile)** — Install the Universal Android APK and pair with QR code
 - 🔄 **CI/CD** — Automated deployments via GitHub Actions
 
 ---
