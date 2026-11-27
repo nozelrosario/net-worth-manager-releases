@@ -61,14 +61,13 @@ It hosts a simple HTML wrapper page that loads your Apps Script web app in an if
 
 #### 3. Download & Configure the Portal Bundle
 1. Download **`net-worth-manager-web-portal.zip`** from the **[Latest Release](https://github.com/nozelrosario/net-worth-manager-releases/releases/latest)** and extract it into a folder on your computer.
-2. Copy `config.example.js` to **`config.js`** and replace `YOUR_PROD_DEPLOYMENT_ID` with your Apps Script Web App URL from the Quick Start guide:
+2. Copy `config.example.js` to **`config.js`** and replace `YOUR_DEPLOYMENT_ID` with your Apps Script Web App URL from the Quick Start guide:
    ```javascript
    window.NWM_CONFIG = {
-     prod: "https://script.google.com/macros/s/YOUR_PROD_DEPLOYMENT_ID/exec",
-     uat: "https://script.google.com/macros/s/YOUR_PROD_DEPLOYMENT_ID/exec"
+     url: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
    };
    ```
-3. Copy `.firebaserc.example` to **`.firebaserc`** and replace `YOUR_FIREBASE_PROJECT_ID` / `YOUR_FIREBASE_PROD_SITE_ID` with your Firebase project ID (or let `firebase init hosting` create `.firebaserc`).
+3. *(Optional)* Copy `.firebaserc.example` to **`.firebaserc`** and set your Firebase project ID (or let `firebase init hosting` create `.firebaserc` for you).
 
 > [!TIP]
 > Using the official `net-worth-manager-web-portal.zip` bundle automatically includes the `__NWM_IDENTITY__` verification marker used by the Android APK, security headers (`firebase.json`), and fallback PWA support (`manifest.json` + service worker) for iOS or desktop browsers.
@@ -77,7 +76,7 @@ It hosts a simple HTML wrapper page that loads your Apps Script web app in an if
 ```bash
 firebase login
 firebase init hosting   # Select your Firebase project, use "." as public directory, do NOT overwrite index.html
-firebase deploy --only hosting:prod
+firebase deploy
 ```
 
 Your app is now available at `https://your-project-id.web.app` 🎉
