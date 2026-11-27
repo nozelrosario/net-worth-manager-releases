@@ -19,14 +19,39 @@ See [SECURITY.md](SECURITY.md) for why this warning appears.
 
 ---
 
-### "Authorization required" when opening the app
+### "Authorization required" or "One-Time Mail Permission Required"
 
-**When**: After deploying, the app shows an authorization prompt.
+**When**: After deploying, the app shows an authorization prompt, fails to send OTP emails, or fails on Drive/external requests.
 
 **Solution**:
-1. Click **"Review Permissions"** or **"Authorize"**
-2. Complete the Google consent flow
-3. If you don't see the consent screen, make sure you're logged into the correct Google account
+1. Open your project at [script.google.com](https://script.google.com) → open `Code.gs`
+2. In the top toolbar function dropdown, select **`authorizeScriptPermissions`**
+3. Click **Run** (`▶`) → **Review permissions** → choose your Google account
+4. Click **Advanced** → **Go to Net Worth Manager (unsafe)**
+5. **Important**: Check **"Select all"** (ensure Sheets, Drive, Gmail/Send email, and External requests checkboxes are ALL ticked) → click **Continue** / **Allow**
+6. If a permission checkbox was previously skipped and Google no longer asks:
+   - Go to [myaccount.google.com/permissions](https://myaccount.google.com/permissions)
+   - Remove access for **Net Worth Manager**
+   - Return to Apps Script and re-run **`authorizeScriptPermissions`** selecting **all** permissions
+
+---
+
+### `ReferenceError: Drive is not defined` or Drive API errors
+
+**When**: Uploading documents in Family Safe or scanning CAS/SMS folders fails with a Drive service error.
+
+**Solution**:
+1. Verify `appsscript.json` matches the downloaded release file (`"serviceId": "drive"`, `"version": "v2"` under `enabledAdvancedServices`)
+2. In the Apps Script Editor left sidebar under **Services**, confirm **Drive** (`v2`) is listed. If not, click **Services (+)** → select **Drive API** → Version **`v2`** → **Add**
+3. Re-run **`authorizeScriptPermissions`** and deploy a **New version**
+
+---
+
+### How to run a full diagnostic check
+
+If something isn't working and you want to pinpoint which service is failing:
+- **In the Apps Script Editor**: Select **`doHealthCheck`** from the top dropdown → click **Run** (`▶`) → inspect the Execution Log for `owner`, `database`, `drive`, `mail`, `gemini`, and `webApp`.
+- **Inside the Web App** (once signed in as Admin): Go to **Settings → Mobile App & Diagnostics → Run Instance Health Check**.
 
 ---
 

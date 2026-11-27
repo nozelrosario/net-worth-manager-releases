@@ -28,11 +28,12 @@ Visit the [Releases page](https://github.com/nozelrosario/net-worth-manager-rele
    - Paste the new content from the downloaded file
    - Wait for auto-save (the cloud icon shows "All changes saved")
 
-### Step 3: Deploy the New Version
-1. Click **Deploy** → **Manage deployments**
-2. Click the **Edit** button (✏️) on your active deployment
-3. Under Version, select **"New version"**
-4. Click **Deploy**
+### Step 3: Re-Authorize (Only If Needed) & Deploy the New Version
+1. *(If a release adds new Google permissions or scopes)* Select **`authorizeScriptPermissions`** in `Code.gs` and click **Run** (`▶`) to approve any newly requested permissions.
+2. Click **Deploy** → **Manage deployments**
+3. Click the **Edit** button (✏️) on your active deployment
+4. Under Version, select **"New version"**
+5. Click **Deploy**
 
 > [!IMPORTANT]
 > You must deploy a **new version** — just pasting new code is not enough. The deployed version is a snapshot; changing source files doesn't update the live deployment until you explicitly deploy a new version.

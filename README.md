@@ -119,11 +119,15 @@ Download the latest release and copy these files into your Apps Script project:
 - `Index.html` → Create new HTML file → Paste
 - `appsscript.json` → Edit manifest (View → Show manifest) → Paste
 
-### Step 3: Deploy as Web App
+### Step 3: Authorize Permissions Once (Important!)
+In `Code.gs`, select **`authorizeScriptPermissions`** from the top toolbar dropdown → click **Run** (`▶`) → **Review permissions** → **Advanced → Go to Net Worth Manager (unsafe)** → check **Select all** → **Allow**.
+This grants Sheets, Drive, Gmail OTP, and external market API permissions and auto-creates your database spreadsheet.
+
+### Step 4: Deploy as Web App
 Deploy → New Deployment → Web App → Execute as: **Me** → Access: **Anyone** → Deploy
 
-### Step 4: Open & Enjoy
-Click the deployment URL. The app auto-creates your database spreadsheet and sets you up as admin.
+### Step 5: Open & Enjoy
+Click the deployment URL and sign in with your Google email OTP. Run **Settings → Run Instance Health Check** anytime to confirm everything is healthy.
 
 > 📖 **Need more detail?** See the [step-by-step guide with screenshots](QUICK-START.md).
 
