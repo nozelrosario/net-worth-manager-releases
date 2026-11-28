@@ -68,6 +68,53 @@ Net Worth Manager is a **completely free, self-hosted personal finance applicati
 - **🔐 Privacy Mode** — One-tap to mask all financial figures
 - **📱 Mobile App** — Universal Android APK (recommended for full mobile security & native file handling), with lightweight PWA fallback for iOS/browsers
 
+### 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/dashboard.png" alt="Net Worth Dashboard" width="220" /><br />
+      <b>Net Worth Dashboard</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/assets-liabilities.png" alt="Assets and Liabilities" width="220" /><br />
+      <b>Assets &amp; Liabilities</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/cashflow-spends.png" alt="Cashflow and Spends" width="220" /><br />
+      <b>Cashflow &amp; Spends</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/global-macro-cockpit.png" alt="Global Macro Cockpit" width="220" /><br />
+      <b>Global Macro Cockpit</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/ai-portfolio-advisor.png" alt="AI Portfolio Advisor and CVaR" width="220" /><br />
+      <b>AI Advisor &amp; CVaR Stress Test</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/family-safe.png" alt="Family Safe Document Vault" width="220" /><br />
+      <b>Family Safe (Drive Vault)</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/portfolio-tools.png" alt="Portfolio Tools and Sync" width="220" /><br />
+      <b>Portfolio Sync &amp; Tools</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/retirement-hub.png" alt="Retirement and Pension Hub" width="220" /><br />
+      <b>Retirement &amp; Pension Hub</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="assets/screenshots/mobile-shell-settings.png" alt="Mobile App Shell and QR Pairing" width="220" /><br />
+      <b>Mobile Shell &amp; QR Diagnostics</b>
+    </td>
+  </tr>
+</table>
+
 ### 💡 Why It's Free
 
 | Component | Service | Cost |
@@ -129,7 +176,7 @@ Deploy → New Deployment → Web App → Execute as: **Me** → Access: **Anyon
 ### Step 5: Open & Enjoy
 Click the deployment URL and sign in with your Google email OTP. Run **Settings → Run Instance Health Check** anytime to confirm everything is healthy.
 
-> 📖 **Need more detail?** See the [step-by-step guide with screenshots](QUICK-START.md).
+> 📖 **Need more detail?** See the [step-by-step Quick Start guide](QUICK-START.md).
 
 ---
 
@@ -139,7 +186,7 @@ The **Universal Android APK** is the **recommended** way to use Net Worth Manage
 
 1. Download `NetWorthManager-vX.Y.Z.apk` from the [latest release](https://github.com/nozelrosario/net-worth-manager-releases/releases/latest)
 2. Install on your Android device (enable "Install from unknown sources" if prompted)
-3. On first launch, enter your Apps Script or Firebase URL — or scan the QR code under **Settings → Mobile App & Diagnostics → Connect Mobile App**
+3. On first launch, enter your Apps Script or Firebase URL — or scan the QR code under **Settings → Mobile App & Diagnostics → Pair Mobile App (QR Code)**
 4. Done! The app remembers your URL for future launches.
 
 > ⚠️ **On iOS or can't install APKs?** You can open your Firebase Hosting URL in Safari/Chrome and tap **"Add to Home Screen"** as a **lightweight fallback (PWA)**. Because PWA runs inside the browser sandbox, it lacks automatic PIN onboarding, always-on background Privacy Curtain, QR pairing, persistent app-shell session handling, and native Android file/viewer integration. See the full [APK vs PWA comparison in FULL-SETUP.md](FULL-SETUP.md#apk-vs-pwa-feature-comparison).

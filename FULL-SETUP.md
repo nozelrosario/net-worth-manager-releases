@@ -95,8 +95,17 @@ The **Universal Android APK** runs Net Worth Manager inside a dedicated **Mobile
    - If prompted, enable **"Install from unknown sources"** for your browser or file manager
 4. Open the app
 5. **First launch setup**: Pair your personal instance in seconds:
-   - Scan the QR code from your web app under **Settings → Mobile App & Diagnostics → Connect Mobile App**, **or**
+   - Scan the QR code from your web app under **Settings → Mobile App & Diagnostics → Pair Mobile App (QR Code)**, **or**
    - Paste your URL manually (`https://your-app.web.app` for Firebase Hosting, or `https://script.google.com/macros/s/.../exec` for Apps Script)
+
+<details>
+<summary>Preview: Mobile Shell status, QR pairing, and Instance Health Check in Settings</summary>
+
+<p align="center">
+  <img src="assets/screenshots/mobile-shell-settings.png" alt="Mobile App Shell and Diagnostics in Settings" width="260" />
+</p>
+
+</details>
 
 > [!NOTE]
 > The APK is a **universal build** — it works for everyone. Your personal URL is configured at runtime on first launch, not compiled into the APK.

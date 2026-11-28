@@ -155,7 +155,25 @@ Before deploying the Web App, you **must** authorize the script once inside the 
 - **Assets**: Add your bank accounts, investments, property, gold
 - **Spends**: Track daily expenses and transactions
 - **Safe**: Store important documents securely in Google Drive
-- **Settings**: Configure preferences, add Gemini AI key, pair the Mobile App via QR, or run an **Instance Health Check**
+- **Settings**: Configure preferences, add Gemini AI key, tap **Pair Mobile App (QR Code)**, or run **Run Instance Health Check**
+
+<details>
+<summary>Preview: Dashboard &amp; Diagnostics inside the app</summary>
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="assets/screenshots/dashboard.png" alt="Net Worth Manager Dashboard" width="240" /><br />
+      <b>Net Worth Dashboard</b>
+    </td>
+    <td align="center">
+      <img src="assets/screenshots/mobile-shell-settings.png" alt="Mobile App Diagnostics and Health Check" width="240" /><br />
+      <b>Settings &amp; Diagnostics</b>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 ### Optional: Add Google Gemini AI
 For AI-powered features (natural language transaction entry, CAS PDF parsing, portfolio insights):
